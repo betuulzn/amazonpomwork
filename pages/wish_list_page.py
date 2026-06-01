@@ -78,6 +78,10 @@ class WishListPage(BasePage):
             pass
         time.sleep(3)
 
+    def is_wish_list_page(self):
+        url = self.driver.current_url
+        return any(k in url for k in ["wishlist", "hz/wishlist", "registry"])
+
     def item_count_decreased(self, previous_count):
         time.sleep(2)
         current = self.get_item_count()

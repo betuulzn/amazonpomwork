@@ -57,3 +57,8 @@ class LoginPage(BasePage):
             )
         except Exception:
             pass
+
+    def wait_for_login_complete(self, timeout=20):
+        WebDriverWait(self.driver, timeout).until(
+            lambda d: "signin" not in d.current_url.lower()
+        )
